@@ -95,3 +95,69 @@ Prossimi passi – Fase 1: analisi del dominio
 Scelta dell'impresa sintetica e scheda descrittiva.
 Processo As-Is e To-Be con tempi dichiarati come ipotesi.
 KPI, diagramma dei casi d'uso e matrice dei tool.
+
+
+---
+
+## Fase 1 – Analisi del dominio e dei requisiti
+
+**Periodo:** [02/12/2026] – []
+**Ore dedicate:** [ore]
+**Stato:** in corso (analisi completata, diagrammi da produrre)
+
+### Obiettivo
+Scegliere l'impresa e il processo su cui lavorerà l'agente, descrivere la situazione attuale (As-Is) e quella prevista (To-Be), definire i KPI, i casi d'uso e il catalogo dei tool, e collegare ogni obiettivo della traccia a casi d'uso, tool e KPI.
+
+### Scelta dell'impresa
+Ho scelto un'impresa fittizia nel settore dei ricambi automotive, ispirata al tipo di fornitori come Marelli ma senza usare dati, processi o codici reali: **Autoricambi LTItaly S.p.A.** Distribuisce ricambi B2B (filtri, freni, candele e accensione, batterie, illuminazione, sensori) a circa 2.000 clienti tra officine, carrozzerie e ricambisti, da due depositi (Milano e Bologna). Catalogo di circa 5.000 articoli, 40 dipendenti, di cui 6 al back-office commerciale. Tutti i dati sono sintetici e i codici sono inventati. [Verificare che il nome non coincida con una società reale.]
+
+**Processo scelto:** gestione delle richieste dei clienti al back-office, circa 100 richieste al giorno: ricerca e disponibilità di un ricambio (45), stato di un ordine e spedizione (30), apertura di un reso o garanzia (10), inserimento di un nuovo ordine (15).
+
+### Processo As-Is (ipotesi)
+Per rispondere l'operatore consulta più sistemi separati: catalogo di compatibilità con i veicoli, gestionale con le giacenze dei due depositi, portale del corriere e registro dei resi.
+
+| Richiesta | Sistemi consultati | Tempo medio |
+|---|---|---|
+| Ricerca e disponibilità | 2 | 6 min |
+| Stato ordine | 2 | 5 min |
+| Reso/garanzia | 3 | 12 min |
+| Nuovo ordine | 3 | 8 min |
+
+Media ponderata: 6,6 minuti per richiesta, 2,25 sistemi consultati, circa 3% di richieste con errori di codice o di trascrizione. **Questi valori sono ipotesi motivate, non misure reali**, e saranno dichiarati come tali nell'elaborato.
+
+### Processo To-Be
+L'operatore descrive la richiesta in linguaggio naturale; l'agente interroga i sistemi tramite i tool del server MCP e risponde. Per le operazioni che modificano i dati (nuovo ordine, apertura di una pratica) l'agente propone l'azione e l'operatore la conferma esplicitamente. Nella prima versione l'agente non dialoga direttamente con i clienti.
+
+### KPI definiti
+1. Tempo medio per richiesta (As-Is 6,6 min, obiettivo ≤ 3 min).
+2. Sistemi consultati per richiesta (da 2,25 a 1).
+3. Errori di codice o di trascrizione (da 3% a ≤ 1%).
+4. Richieste gestite correttamente dall'agente (obiettivo ≥ 80%, misurato sugli scenari).
+5. Latenza tecnica per richiesta (misurata dai log).
+6. Costo per richiesta in token ed energia (misurato e stimato).
+
+I KPI 1-3 dipendono da ipotesi; i KPI 4-6 saranno misurati sugli scenari di test.
+
+### Casi d'uso e tool
+Attori: operatore di back-office, agente AI, sistema informativo. Otto casi d'uso (identificazione del cliente, ricerca prodotto, disponibilità per deposito, stato ordine, storico resi, nuovo ordine con conferma, apertura pratica con conferma, gestione di richieste ambigue o fuori ambito).
+
+Sette tool, di cui cinque in lettura (`cerca_cliente`, `cerca_prodotti`, `verifica_giacenza`, `stato_ordine`, `storico_pratiche_cliente`) e due in scrittura protetti da conferma (`crea_ordine`, `apri_pratica_reso`). Per ogni tool ho definito input, output, precondizioni e postcondizioni. Le scritture prevedono un identificativo di richiesta per evitare duplicati in caso di ripetizione, nessun tool consente cancellazioni e tutti restituiscono errori strutturati.
+
+### Tracciabilità
+Ogni obiettivo della traccia è collegato ad almeno un caso d'uso, un tool e un KPI (tabella di tracciabilità da riportare nell'elaborato).
+
+### Decisioni prese
+- **Dominio automotive al posto del distributore industriale generico**, perché la ricerca per veicolo e la gestione di resi e garanzie rendono più realistico il collo di bottiglia e giustificano la conferma umana sulle scritture.
+- **Catalogo di compatibilità in versione ridotta** (poche marche e modelli) per contenere il lavoro sullo schema dati.
+- **Nessun file di analisi separato nel repository:** l'analisi confluisce direttamente nel template dell'elaborato.
+
+### Limiti dichiarati
+Volumi, tempi As-Is e percentuale di errori sono ipotesi. Il catalogo di compatibilità è ridotto. Gli unici valori misurati saranno latenza, token, tasso di successo e costi.
+
+### Uso di assistenti AI
+L'idea del dominio, la struttura dell'analisi (As-Is/To-Be, KPI, casi d'uso, catalogo dei tool, tracciabilità) e la prima stesura delle tabelle sono state elaborate con il supporto di Claude. [Indicare le mie modifiche: nome dell'azienda, eventuali numeri cambiati.]
+
+### Prossimi passi
+- Diagramma dei casi d'uso.
+- BPMN As-Is e To-Be in draw.io.
+- Poi Fase 2: schema ER e base dati.
