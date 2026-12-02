@@ -1,0 +1,30 @@
+﻿@startuml
+title Processo As-Is: Gestione Richieste Back-Office (Manuale)
+
+|Operatore Back-Office|
+start
+:Riceve richiesta cliente\n(telefono / email);
+:Identifica cliente e classifica richiesta\n(~1 min);
+
+if (Tipo di richiesta?) then (Disponibilità 45%)
+  |Sistemi Legacy|
+  :Consulta Catalogo Compatibilità;
+  :Verifica giacenza Milano/Bologna\nsu Gestionale (~6 min, 2 sistemi);
+elseif (Stato ordine 30%) then
+  |Sistemi Legacy|
+  :Apre Gestionale Ordini;
+  :Controlla tracking su Portale Corriere\n(~5 min, 2 sistemi);
+elseif (Nuovo ordine 15%) then
+  |Sistemi Legacy|
+  :Verifica giacenza a magazzino;
+  :Inserisce manualmente testata e righe ordine\n(~8 min, 3 sistemi, ~3% rischio errore);
+else (Reso / Garanzia 10%)
+  |Sistemi Legacy|
+  :Verifica consegna ordine su Gestionale;
+  :Compila Registro Resi manualmente\n(~12 min, 3 sistemi);
+endif
+
+|Operatore Back-Office|
+:Comunica esito al cliente;
+stop
+@enduml

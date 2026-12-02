@@ -1,0 +1,34 @@
+﻿@startuml
+title Processo To-Be: Gestione Richieste Back-Office con Agente AI
+
+|Operatore Back-Office|
+start
+:Riceve richiesta cliente;
+:Inserisce richiesta in linguaggio naturale\nnella CLI dell'Agente;
+
+|Agente AI (Harness + LLM)|
+:Analizza intento e pianifica\nle chiamate ai tool MCP;
+
+|Server MCP e DB SQLite|
+:Esegue tool di lettura\n(cliente, catalogo, giacenze, ordini, resi);
+
+|Agente AI (Harness + LLM)|
+if (Richiesta azione di scrittura?) then (No - Solo lettura / fuori ambito)
+  :Sintetizza risposta strutturata;
+else (Sì - crea_ordine / apri_pratica_reso)
+  :Sospende esecuzione e mostra\nriepilogo parametri (Human-in-the-Loop);
+  |Operatore Back-Office|
+  :Verifica riepilogo e decide [S/N];
+  if (Confermato?) then (Sì)
+    |Server MCP e DB SQLite|
+    :Esegue transazione atomica su SQLite\ncon chiave idempotenza (richiesta_id);
+  else (No)
+    |Agente AI (Harness + LLM)|
+    :Annulla operazione senza modificare il DB;
+  endif
+endif
+
+|Operatore Back-Office|
+:Legge risposta unica nella CLI\ne risponde al cliente (1 sistema, <= 3 min);
+stop
+@enduml

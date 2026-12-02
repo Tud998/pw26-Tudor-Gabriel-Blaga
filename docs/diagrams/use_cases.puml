@@ -1,0 +1,56 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Operatore\nBack-Office" as Operatore
+actor "Agente AI\n(Harness + LLM)" as Agente
+actor "Sistema Informativo\n(MCP + DB)" as SI
+
+rectangle "Assistente AI Back-Office - Autoricambi LTItaly S.p.A." {
+    usecase "UC1: Identificare cliente" as UC1
+    usecase "UC2: Cercare prodotto\n(codice o veicolo)" as UC2
+    usecase "UC3: Verificare disponibilità\nper deposito" as UC3
+    usecase "UC4: Verificare stato ordine\ne spedizione" as UC4
+    usecase "UC5: Consultare storico\nresi e garanzie" as UC5
+    usecase "UC6: Creare nuovo ordine\n[Scrittura + Conferma HITL]" as UC6
+    usecase "UC7: Aprire pratica reso/garanzia\n[Scrittura + Conferma HITL]" as UC7
+    usecase "UC8: Gestire richiesta ambigua\no fuori ambito" as UC8
+}
+
+Operatore --> UC1
+Operatore --> UC2
+Operatore --> UC3
+Operatore --> UC4
+Operatore --> UC5
+Operatore --> UC6
+Operatore --> UC7
+Operatore --> UC8
+
+UC1 <-- Agente
+UC2 <-- Agente
+UC3 <-- Agente
+UC4 <-- Agente
+UC5 <-- Agente
+UC6 <-- Agente
+UC7 <-- Agente
+UC8 <-- Agente
+
+UC1 --> SI
+UC2 --> SI
+UC3 --> SI
+UC4 --> SI
+UC5 --> SI
+UC6 --> SI
+UC7 --> SI
+
+UC6 ..> UC1 : <<include>>
+UC6 ..> UC3 : <<include>>
+UC7 ..> UC1 : <<include>>
+UC7 ..> UC4 : <<include>>
+
+note right of UC8
+  Gestito dall'Harness/LLM senza
+  invocare tool sul Sistema Informativo
+end note
+@enduml
